@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biomass Waste-to-Energy ROI Calculator | CYRTAN Energy / Farm to Flame</title>
+<meta name="description" content="Free calculator: How much is your facility's biogenic waste worth in electricity? Enter your waste volume, disposal costs, and energy spend. Get a custom ROI estimate backed by real deployment data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #EB452A;
+  --red-hover: #d63a20;
+  --red-glow: rgba(235, 69, 42, 0.2);
+  --green: #3A9E0F;
+  --green-bright: #00DB01;
+  --green-glow: rgba(0, 219, 1, 0.15);
+  --cream: #FAF6EE;
+  --warm-gray: #EFE7E7;
+  --black: #000000;
+  --dark: #252525;
+  --charcoal: #373A3F;
+  --white: #FFFFFF;
+  --text-dark: #252525;
+  --text-mid: #555555;
+  --text-light: #888888;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Figtree', sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--black);
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Figtree', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover {
+  background: var(--red-hover);
+  box-shadow: 0 8px 30px var(--red-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--black);
+  font-family: 'Figtree', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 36px;
+  border: 2px solid var(--black);
+  border-radius: 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-green {
+  display: inline-block;
+  background: var(--green-bright);
+  color: var(--black);
+  font-family: 'Figtree', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 40px;
+  border: 2px solid var(--green-bright);
+  border-radius: 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-green:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+  box-shadow: 0 8px 30px var(--green-glow);
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding: 12px 0;
+}
+
+.top-bar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-bar-logo img {
+  height: 44px;
+  width: auto;
+}
+
+.top-bar-cta {
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Figtree', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.top-bar-cta:hover {
+  background: var(--red-hover);
+  box-shadow: 0 4px 16px var(--red-glow);
+}
+
+/* ===== HERO ===== */
+.hero {
+  padding: 140px 0 100px;
+  background: linear-gradient(170deg, var(--cream) 0%, var(--white) 60%, var(--warm-gray) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(235,69,42,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content { max-width: 540px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  background: rgba(58, 158, 15, 0.08);
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+.hero-badge svg { width: 14px; height: 14px; fill: var(--green); }
+
+.hero h1 {
+  font-size: clamp(32px, 4.5vw, 50px);
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.hero h1 .accent { color: var(--red); }
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--text-mid);
+  margin-bottom: 32px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+.hero-stat-num {
+  font-family: 'Figtree', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--red);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+}
+
+/* ===== CREDIBILITY BAR ===== */
+.credibility-bar {
+  background: var(--black);
+  padding: 32px 0;
+}
+
+.cred-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+
+.cred-logo {
+  height: 32px;
+  width: auto;
+  opacity: 0.8;
+  filter: brightness(0) invert(1);
+  transition: opacity 0.3s ease;
+}
+
+.cred-logo:hover { opacity: 1; }
+
+.cred-text {
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.cred-item-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.7);
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cred-item-inline svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--green-bright);
+  flex-shrink: 0;
+}
+
+/* ===== PROBLEM SECTION ===== */
+.problem-section {
+  padding: 100px 0;
+  background: var(--white);
+}
+
+.section-label {
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.section-label.green { color: var(--green); }
+
+.problem-section h2 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  margin-bottom: 16px;
+  max-width: 700px;
+}
+
+.problem-section .section-sub {
+  color: var(--text-mid);
+  font-size: 16px;
+  max-width: 600px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.problem-card {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 36px 28px;
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+}
+
+.problem-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.problem-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--white);
+}
+
+.problem-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.problem-card p {
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+.problem-callout {
+  margin-top: 48px;
+  background: var(--black);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.problem-callout-num {
+  font-family: 'Figtree', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--red);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.problem-callout-text {
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ===== SOLUTION SECTION ===== */
+.solution-section {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.solution-image { text-align: center; }
+
+.solution-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.solution-content h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin-bottom: 20px;
+}
+
+.solution-content > p {
+  font-size: 16px;
+  color: var(--text-mid);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.solution-features {
+  list-style: none;
+  margin-bottom: 36px;
+}
+
+.solution-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+.solution-features li svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--green);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.solution-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.compare-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.compare-card.highlight {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--green-bright);
+}
+
+.compare-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-light);
+}
+
+.compare-card.highlight .compare-label {
+  color: var(--green-bright);
+}
+
+.compare-price {
+  font-family: 'Figtree', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.compare-card.highlight .compare-price {
+  color: var(--green-bright);
+}
+
+.compare-unit {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.compare-card.highlight .compare-unit {
+  color: rgba(255,255,255,0.6);
+}
+
+/* ===== TESTIMONIAL ===== */
+.testimonial-section {
+  padding: 80px 0;
+  background: var(--white);
+}
+
+.testimonial-featured {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.testimonial-quote {
+  font-size: 22px;
+  font-style: italic;
+  color: var(--text-dark);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  position: relative;
+  padding: 0 32px;
+}
+
+.testimonial-quote::before {
+  content: '\201C';
+  font-size: 80px;
+  color: var(--red);
+  opacity: 0.2;
+  position: absolute;
+  top: -30px;
+  left: -10px;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.testimonial-author {
+  font-family: 'Figtree', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.testimonial-role {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.testimonial-logo {
+  height: 28px;
+  margin-top: 16px;
+  opacity: 0.7;
+}
+
+/* ===== LEAD MAGNET / CALCULATOR ===== */
+.lead-magnet {
+  padding: 100px 0;
+  background: var(--black);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.lead-magnet::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(235,69,42,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.lead-magnet::after {
+  content: '';
+  position: absolute;
+  bottom: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,219,1,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.lead-magnet-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.lead-magnet-content h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.lead-magnet-content h2 .accent { color: var(--green-bright); }
+
+.lead-magnet-content > p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.guide-includes {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.guide-includes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+}
+
+.guide-includes li svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--green-bright);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.lead-form-card {
+  background: var(--charcoal);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 44px 36px;
+}
+
+.lead-form-card h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  text-align: center;
+  color: var(--white);
+}
+
+.lead-form-card .form-sub {
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='rgba(255,255,255,0.5)'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+
+.form-group select option {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--green-bright);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-submit {
+  width: 100%;
+  background: var(--green-bright);
+  color: var(--black);
+  font-family: 'Figtree', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px;
+  border: 2px solid var(--green-bright);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+
+.form-submit:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+  box-shadow: 0 8px 30px var(--green-glow);
+}
+
+.form-disclaimer {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* ===== PROOF / HOW IT WORKS ===== */
+.proof-section {
+  padding: 100px 0;
+  background: var(--white);
+}
+
+.proof-section h2 {
+  font-size: clamp(26px, 3.5vw, 38px);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.proof-section .section-sub {
+  text-align: center;
+  color: var(--text-mid);
+  font-size: 16px;
+  margin-bottom: 56px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.proof-card {
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--cream);
+  border-radius: 12px;
+  position: relative;
+}
+
+.proof-num {
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--red);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.proof-card h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.proof-card p {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+/* ===== AUTHORITY SECTION ===== */
+.authority-section {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.authority-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.authority-content h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin-bottom: 20px;
+}
+
+.authority-content > p {
+  font-size: 16px;
+  color: var(--text-mid);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.authority-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.auth-stat {
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.auth-stat-num {
+  font-family: 'Figtree', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--red);
+  line-height: 1;
+}
+
+.auth-stat-label {
+  font-size: 12px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.authority-image {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.authority-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+}
+
+.authority-founder {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  padding: 20px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.06);
+  width: 100%;
+}
+
+.authority-founder img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: none;
+}
+
+.authority-founder-info h4 {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.authority-founder-info p {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+/* ===== USE CASES ===== */
+.usecases-section {
+  padding: 100px 0;
+  background: var(--white);
+}
+
+.usecases-section h2 {
+  font-size: clamp(26px, 3.5vw, 38px);
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.usecase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.usecase-card {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.3s ease;
+}
+
+.usecase-card:hover {
+  transform: translateY(-4px);
+}
+
+.usecase-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(235,69,42,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.usecase-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--red);
+}
+
+.usecase-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.usecase-card p {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.55;
+}
+
+/* ===== FINAL CTA ===== */
+.final-cta {
+  padding: 100px 0;
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.final-cta h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.final-cta h2 .accent { color: var(--green-bright); }
+
+.final-cta > .container > p {
+  font-size: 17px;
+  color: rgba(255,255,255,0.65);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+.final-cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  padding: 40px 0 28px;
+  background: var(--charcoal);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.footer-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover { color: var(--green-bright); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero .container { grid-template-columns: 1fr; text-align: center; }
+  .hero-content { max-width: 100%; }
+  .hero-image { order: -1; }
+  .hero-image img { max-width: 400px; }
+  .hero-cta-row { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .problem-callout { flex-direction: column; text-align: center; padding: 32px 24px; }
+  .solution-grid { grid-template-columns: 1fr; }
+  .solution-image { order: -1; }
+  .lead-magnet-inner { grid-template-columns: 1fr; }
+  .proof-grid { grid-template-columns: 1fr 1fr; }
+  .authority-grid { grid-template-columns: 1fr; }
+  .authority-image { order: -1; }
+  .usecase-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 110px 0 60px; }
+  .hero-stats { flex-direction: column; gap: 16px; align-items: center; }
+  .cred-inner { gap: 20px; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .usecase-grid { grid-template-columns: 1fr; }
+  .lead-form-card { padding: 28px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .final-cta-buttons { flex-direction: column; align-items: center; }
+  .solution-comparison { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <a href="https://ftfenergy.com" class="top-bar-logo">
+      <img src="https://ftfenergy.com/wp-content/uploads/2026/01/fullcolor-CYRTAN.png" alt="CYRTAN Energy">
+    </a>
+    <a href="#calculator" class="top-bar-cta">Calculate My Savings</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+        Free ROI Calculator
+      </div>
+      <h1>Your Facility Is <span class="accent">Paying to Throw Away</span> a Revenue Source</h1>
+      <p class="hero-sub">Paper mills, lumber yards, and food processors spend up to $600,000 per year in tipping fees on biogenic waste. That same waste can generate on-site electricity at half the cost of diesel. Find out what yours is worth.</p>
+      <div class="hero-cta-row">
+        <a href="#calculator" class="btn-primary">Calculate My Savings</a>
+        <a href="#how-it-works" class="btn-outline">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">$0.14</div>
+          <div class="hero-stat-label">Per kWh (vs $0.30 diesel)</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">$24.4M</div>
+          <div class="hero-stat-label">In Contracts Secured</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5,680+</div>
+          <div class="hero-stat-label">Lbs CO2 Abated</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://ftfenergy.com/wp-content/uploads/2026/01/CYRTAN-containermockup.jpg" alt="CYRTAN Generator Container Unit">
+    </div>
+  </div>
+</section>
+
+<!-- CREDIBILITY BAR -->
+<div class="credibility-bar">
+  <div class="container">
+    <div class="cred-inner">
+      <div class="cred-item-inline">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Georgia-Pacific Partner
+      </div>
+      <div class="cred-item-inline">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        EPA Funded
+      </div>
+      <div class="cred-item-inline">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Forbes 30 Under 30
+      </div>
+      <div class="cred-item-inline">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Cisco Backed
+      </div>
+      <div class="cred-item-inline">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        BNY Mellon Supported
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM SECTION -->
+<section class="problem-section">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <h2>You Are Paying to Dispose of an Asset</h2>
+    <p class="section-sub">Facilities generating biogenic waste face a costly contradiction. The material leaving your plant has energy value, but your current disposal process treats it as a liability.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <h3>Tipping Fees Are a Dead Cost</h3>
+        <p>Your facility pays haulers to remove waste that has real energy potential. For large paper mills and lumber operations, this can exceed $600,000 per year. That money leaves your P&L and never comes back.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 1.45-.39 2.81-1.06 3.99l1.73 1c.83-1.47 1.33-3.15 1.33-4.99 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V3.03c-4.06.5-7.22 3.93-7.22 8.06C3.78 15.92 7.44 19.79 12 20c1.4 0 2.72-.33 3.9-.89l-1-1.73c-.95.46-2 .71-3.1.62h.2z"/></svg>
+        </div>
+        <h3>Diesel Generation Is Bleeding Margin</h3>
+        <p>Running backup or primary power on diesel costs $0.30 per kWh or more. Rising fuel prices eat into your operating budget every quarter, and you have zero control over where that price goes next.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        </div>
+        <h3>Sustainability Pressure Is Real</h3>
+        <p>Corporate sustainability mandates, ESG reporting requirements, and state-level emissions regulations are no longer optional. You need measurable CO2 reduction, not just a plan on paper.</p>
+      </div>
+    </div>
+    <div class="problem-callout">
+      <div class="problem-callout-num">$600K</div>
+      <div class="problem-callout-text">That is what a single Georgia-Pacific paper mill was spending annually in tipping fees before CYRTAN validated a waste-to-energy conversion path. Your facility may be carrying a similar hidden cost right now.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION SECTION -->
+<section class="solution-section" id="how-it-works">
+  <div class="container">
+    <div class="solution-grid">
+      <div class="solution-image">
+        <img src="https://ftfenergy.com/wp-content/uploads/2021/12/Fuel-Processor-FTF.jpeg" alt="CYRTAN Energy Fuel Processor System">
+      </div>
+      <div class="solution-content">
+        <div class="section-label green">The Solution</div>
+        <h2>Convert Your Waste Into On-Site Electricity</h2>
+        <p>CYRTAN Energy deploys containerized waste-to-energy systems directly at your facility. Your biogenic waste feeds a patented clean combustion process that generates electricity on-site, replacing diesel and eliminating tipping fees simultaneously.</p>
+        <ul class="solution-features">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Accepts wood chips, sawdust, paper sludge, agricultural residue, and food processing byproducts
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Patented smokeless, odorless combustion process validated by Georgia-Pacific
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Containerized, modular units deploy without major facility modifications
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Generates electricity at $0.14/kWh, less than half the cost of diesel
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            EPA-funded technology with measurable CO2 reduction per deployment
+          </li>
+        </ul>
+        <div class="solution-comparison">
+          <div class="compare-card">
+            <div class="compare-label">Diesel Power</div>
+            <div class="compare-price">$0.30</div>
+            <div class="compare-unit">per kWh</div>
+          </div>
+          <div class="compare-card highlight">
+            <div class="compare-label">CYRTAN Energy</div>
+            <div class="compare-price">$0.14</div>
+            <div class="compare-unit">per kWh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="container">
+    <div class="testimonial-featured">
+      <div class="section-label" style="text-align:center;">Industry Endorsement</div>
+      <p class="testimonial-quote">We strongly support the development of clean and affordable biomass waste applications such as FTFE's clean combustion process to accelerate adoption of sustainable energy projects.</p>
+      <div class="testimonial-author">Kurt Adams</div>
+      <div class="testimonial-role">Vice President, Research and Development, Georgia-Pacific Corporation</div>
+      <img src="https://ftfenergy.com/wp-content/uploads/2025/02/georgia-logo.jpg" alt="Georgia-Pacific" class="testimonial-logo">
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="usecases-section">
+  <div class="container">
+    <div class="section-label" style="text-align:center;">Target Facilities</div>
+    <h2>Built for Operations That Run on Biomass</h2>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <div class="usecase-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H8v-2h4v2zm4-4H8v-2h8v2zm0-4H8V7h8v2z"/></svg>
+        </div>
+        <h3>Paper Mills</h3>
+        <p>Convert paper pulp sludge and forestry waste into on-site power. Eliminate tipping fees on 100+ tons/day of residual material.</p>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2z"/></svg>
+        </div>
+        <h3>Lumber Mills</h3>
+        <p>Wood chips, bark, and sawdust become fuel instead of landfill. Offset facility energy costs with every production cycle.</p>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9zM5.6 10.25c0 1.38 1.12 2.5 2.5 2.5.53 0 1.01-.16 1.42-.44l-.02.19c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5l-.02-.19c.4.28.89.44 1.42.44 1.38 0 2.5-1.12 2.5-2.5 0-1-.59-1.85-1.43-2.25.84-.4 1.43-1.25 1.43-2.25 0-1.38-1.12-2.5-2.5-2.5-.53 0-1.01.16-1.42.44l.02-.19C14.5 2.12 13.38 1 12 1S9.5 2.12 9.5 3.5l.02.19c-.4-.28-.89-.44-1.42-.44-1.38 0-2.5 1.12-2.5 2.5 0 1 .59 1.85 1.43 2.25-.84.4-1.43 1.25-1.43 2.25zM12 5.5c1.38 0 2.5 1.12 2.5 2.5s-1.12 2.5-2.5 2.5S9.5 9.38 9.5 8s1.12-2.5 2.5-2.5zM3 13c0 4.97 4.03 9 9 9-4.97 0-9-4.03-9-9z"/></svg>
+        </div>
+        <h3>Green Waste Yards</h3>
+        <p>Agricultural residue and yard waste processed on-site. Reduce hauling volume and generate revenue from material you currently pay to move.</p>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">
+          <svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-4.58-4.53-5.23-7.03-5.73l1.14 8.73h5.89v-3zM1.02 17h15v2h-15z"/></svg>
+        </div>
+        <h3>Food Processing</h3>
+        <p>Organic byproducts from food production converted to electricity. Turn your waste stream into an energy asset instead of a disposal line item.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD MAGNET / CALCULATOR -->
+<section class="lead-magnet" id="calculator">
+  <div class="container">
+    <div class="lead-magnet-inner">
+      <div class="lead-magnet-content">
+        <div class="section-label" style="color: var(--green-bright);">Free ROI Calculator</div>
+        <h2>How Much Is Your Facility's Waste <span class="accent">Worth in Electricity?</span></h2>
+        <p>Farm to Flame is backed by Georgia-Pacific, funded by the EPA, and recognized by Forbes 30 Under 30 2026. This free calculator shows you exactly how much revenue your facility's biogenic waste could generate instead of costing you tipping fees.</p>
+        <ul class="guide-includes">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Enter your waste volume, current disposal costs, and energy spend
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Get a custom estimate showing potential savings and electricity output
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Based on real deployment data from validated projects
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Includes diesel replacement savings and tipping fee elimination
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            CO2 abatement estimate for ESG and sustainability reporting
+          </li>
+        </ul>
+      </div>
+      <div class="lead-form-card">
+        <h3>Calculate My Savings</h3>
+        <p class="form-sub">Free estimate. No obligation. Real data.</p>
+        <form id="lead-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" name="firstName" placeholder="First Name" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" name="lastName" placeholder="Last Name" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Work Email</label>
+            <input type="email" name="email" placeholder="you@company.com" required>
+          </div>
+          <div class="form-group">
+            <label>Company / Facility Name</label>
+            <input type="text" name="company" placeholder="Company or facility name" required>
+          </div>
+          <div class="form-group">
+            <label>Facility Type</label>
+            <select name="facilityType" required>
+              <option value="" disabled selected>Select your facility type</option>
+              <option value="paper-mill">Paper Mill</option>
+              <option value="lumber-mill">Lumber Mill</option>
+              <option value="green-waste">Green Waste Yard</option>
+              <option value="food-processing">Food Processing</option>
+              <option value="agriculture">Agricultural Operation</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Monthly Waste (Tons)</label>
+              <input type="number" name="wasteVolume" placeholder="e.g. 500" min="0">
+            </div>
+            <div class="form-group">
+              <label>Monthly Tipping Fees ($)</label>
+              <input type="number" name="tippingFees" placeholder="e.g. 25000" min="0">
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Calculate My Savings</button>
+        </form>
+        <p class="form-disclaimer">By submitting your information, you agree to receive communications from Farm to Flame. We respect your privacy and will never share your data with third parties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="proof-section">
+  <div class="container">
+    <div class="section-label" style="text-align:center;">How It Works</div>
+    <h2>From Waste Pile to Power Source in 4 Steps</h2>
+    <p class="section-sub">CYRTAN's containerized system integrates into your existing operations with minimal disruption.</p>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-num">1</div>
+        <h3>Site Assessment</h3>
+        <p>We evaluate your waste streams, volume, energy consumption, and current disposal costs to model your specific ROI.</p>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">2</div>
+        <h3>System Design</h3>
+        <p>Our engineering team sizes and configures a containerized generator matched to your facility's waste output and power needs.</p>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">3</div>
+        <h3>On-Site Deployment</h3>
+        <p>Modular units arrive pre-built and install directly at your facility. No major construction. No long shutdowns.</p>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">4</div>
+        <h3>Energy Generation</h3>
+        <p>Your waste feeds the system. Electricity flows to your operations. Tipping fees drop to zero. Diesel costs drop by half.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORITY SECTION -->
+<section class="authority-section">
+  <div class="container">
+    <div class="authority-grid">
+      <div class="authority-content">
+        <div class="section-label">About CYRTAN Energy</div>
+        <h2>Built on Patents, Backed by Partners</h2>
+        <p>Founded in 2018, CYRTAN Energy (Farm to Flame) was created to solve a specific industrial problem: facilities paying hundreds of thousands of dollars per year to dispose of waste that has real energy value.</p>
+        <p>Co-founders Kwaku Jyamfi and Will McKnight developed a patented clean combustion process that converts biomass waste into electricity. The process is smokeless, odorless, and operates at half the cost of diesel generation.</p>
+        <p>The company has secured $24.4 million in contracts and over $3 million in funding from the U.S. EPA, Cisco, and Bank of New York Mellon. Their partnership with Georgia-Pacific validated the technology at scale in a commercial paper mill environment.</p>
+        <div class="authority-stats">
+          <div class="auth-stat">
+            <div class="auth-stat-num">$24.4M</div>
+            <div class="auth-stat-label">In Contracts</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">$3M+</div>
+            <div class="auth-stat-label">Funded</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">53%</div>
+            <div class="auth-stat-label">Energy Cost Reduction</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">2018</div>
+            <div class="auth-stat-label">Founded</div>
+          </div>
+        </div>
+      </div>
+      <div class="authority-image">
+        <img src="https://ftfenergy.com/wp-content/uploads/2021/07/heating-home.jpg" alt="CYRTAN Energy Biomass Processing">
+        <div class="authority-founder">
+          <img src="https://ftfenergy.com/wp-content/uploads/2025/12/KJ-Jyamfi.jpg" alt="KJ Jyamfi">
+          <div class="authority-founder-info">
+            <h4>Kwaku Jyamfi (KJ)</h4>
+            <p>Co-Founder &amp; CEO, Forbes 30 Under 30 (2026)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="section-label" style="color: var(--green-bright); text-align: center;">Take the First Step</div>
+    <h2>Stop Paying for Waste. <span class="accent">Start Producing Power.</span></h2>
+    <p>Run the free calculator to see what your facility's biogenic waste is worth in electricity. No commitment, no sales call required. Just the numbers.</p>
+    <div class="final-cta-buttons">
+      <a href="#calculator" class="btn-green">Calculate My Savings</a>
+      <a href="https://ftfenergy.com" class="btn-outline" style="border-color: rgba(255,255,255,0.3); color: var(--white);" target="_blank">Visit CYRTAN Energy</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <a href="https://ftfenergy.com" class="footer-logo">
+        <img src="https://ftfenergy.com/wp-content/uploads/2026/01/fullcolor-CYRTAN.png" alt="CYRTAN Energy" style="filter: brightness(0) invert(1);">
+      </a>
+      <div class="footer-text">&copy; 2026 CYRTAN Energy / Farm to Flame. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://ftfenergy.com" target="_blank">Website</a>
+        <a href="https://ftfenergy.com/contact-us/" target="_blank">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('.form-submit');
+
+  btn.textContent = 'CALCULATING...';
+  btn.disabled = true;
+  btn.style.opacity = '0.7';
+
+  setTimeout(() => {
+    form.innerHTML = '<div style="text-align:center;padding:28px 0;"><svg width="52" height="52" viewBox="0 0 24 24" fill="#00DB01"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg><h3 style="margin:16px 0 8px;font-family:Figtree,sans-serif;font-size:20px;color:#fff;">Your Estimate Is on the Way</h3><p style="color:rgba(255,255,255,0.65);font-size:15px;line-height:1.6;">Check your inbox. A member of the CYRTAN Energy team will follow up with your custom savings estimate within 24 hours.</p></div>';
+  }, 1800);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
